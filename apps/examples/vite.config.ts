@@ -1,3 +1,4 @@
+// import react from '@vitejs/plugin-react-swc'
 import react from '@vitejs/plugin-react-swc'
 import path from 'path'
 import { PluginOption, defineConfig } from 'vite'
