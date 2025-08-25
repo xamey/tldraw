@@ -612,6 +612,16 @@ export const DEFAULT_EMBED_DEFINITIONS: readonly [{
     readonly doesResize: true;
     readonly fromEmbedUrl: (url: string) => string | undefined;
     readonly height: 500;
+    readonly hostnames: readonly ["hopp.sh"];
+    readonly instructionLink: "https://docs.hoppscotch.io/documentation/features/widgets#create-a-shared-request%3A";
+    readonly title: "Hoppscotch";
+    readonly toEmbedUrl: (url: string) => string | undefined;
+    readonly type: "hoppscotch";
+    readonly width: 720;
+}, {
+    readonly doesResize: true;
+    readonly fromEmbedUrl: (url: string) => string | undefined;
+    readonly height: 500;
     readonly hostnames: readonly ["google.*"];
     readonly overridePermissions: {
         readonly 'allow-presentation': true;
