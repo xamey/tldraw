@@ -11,6 +11,7 @@ export interface TLBookmarkShapeProps {
 	h: number
 	assetId: TLAssetId | null
 	url: string
+	externalId?: string
 }
 
 /** @public */
@@ -22,11 +23,13 @@ export const bookmarkShapeProps: RecordProps<TLBookmarkShape> = {
 	h: T.nonZeroNumber,
 	assetId: assetIdValidator.nullable(),
 	url: T.linkUrl,
+	externalId: T.string.optional(),
 }
 
 const Versions = createShapePropsMigrationIds('bookmark', {
 	NullAssetId: 1,
 	MakeUrlsValid: 2,
+	AddExternalId: 3,
 })
 
 export { Versions as bookmarkShapeVersions }
@@ -52,6 +55,12 @@ export const bookmarkShapeMigrations = createShapePropsMigrationSequence({
 			},
 			down: (_props) => {
 				// noop
+			},
+		},
+		{
+			id: Versions.AddExternalId,
+			up: (props) => {
+				props.externalId = undefined
 			},
 		},
 	],

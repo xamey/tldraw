@@ -13,13 +13,17 @@ function escapeStringRegexp(string: string) {
 }
 
 /** @public */
-export function matchEmbedUrl(definitions: readonly TLEmbedDefinition[], url: string) {
+export function matchEmbedUrl(
+	definitions: readonly TLEmbedDefinition[],
+	url: string,
+	externalId?: string
+) {
 	const parsed = safeParseUrl(url)
 	if (!parsed) return
 	const host = parsed.host.replace('www.', '')
 	for (const localEmbedDef of definitions) {
 		if (checkHostnames(localEmbedDef.hostnames, host)) {
-			const originalUrl = localEmbedDef.fromEmbedUrl(url)
+			const originalUrl = localEmbedDef.fromEmbedUrl(url, externalId)
 			if (originalUrl) {
 				return {
 					definition: localEmbedDef,
@@ -46,13 +50,17 @@ const checkHostnames = (hostnames: readonly string[], targetHostname: string) =>
 }
 
 /** @public */
-export function matchUrl(definitions: readonly TLEmbedDefinition[], url: string) {
+export function matchUrl(
+	definitions: readonly TLEmbedDefinition[],
+	url: string,
+	externalId?: string
+) {
 	const parsed = safeParseUrl(url)
 	if (!parsed) return
 	const host = parsed.host.replace('www.', '')
 	for (const localEmbedDef of definitions) {
 		if (checkHostnames(localEmbedDef.hostnames, host)) {
-			const embedUrl = localEmbedDef.toEmbedUrl(url)
+			const embedUrl = localEmbedDef.toEmbedUrl(url, externalId)
 
 			if (embedUrl) {
 				return {
@@ -83,10 +91,14 @@ export type TLEmbedResult =
  */
 export function getEmbedInfo(
 	definitions: readonly TLEmbedDefinition[],
-	inputUrl: string
+	inputUrl: string,
+	externalId?: string
 ): TLEmbedResult {
 	try {
-		return matchUrl(definitions, inputUrl) ?? matchEmbedUrl(definitions, inputUrl)
+		return (
+			matchUrl(definitions, inputUrl, externalId) ??
+			matchEmbedUrl(definitions, inputUrl, externalId)
+		)
 	} catch {
 		return undefined
 	}

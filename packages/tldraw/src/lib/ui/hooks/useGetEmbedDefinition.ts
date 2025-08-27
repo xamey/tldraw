@@ -14,7 +14,7 @@ export function useGetEmbedShapeUtil() {
 /** @public */
 export function useGetEmbedDefinition() {
 	const embedUtil = useGetEmbedShapeUtil()
-	return (url: string) => {
-		return embedUtil ? embedUtil.getEmbedDefinition(url) : undefined
+	return (url: string, externalId?: string) => {
+		return embedUtil ? embedUtil.getEmbedDefinition(url, externalId) : undefined
 	}
 }

@@ -448,9 +448,9 @@ export function ActionsProvider({ overrides, children }: ActionsProviderProps) {
 						for (const shape of shapes) {
 							if (!editor.isShapeOfType<TLBookmarkShape>(shape, 'bookmark')) continue
 
-							const { url } = shape.props
+							const { url, externalId } = shape.props
 
-							const embedInfo = helpers.getEmbedDefinition(url)
+							const embedInfo = helpers.getEmbedDefinition(url, externalId)
 
 							if (!embedInfo) continue
 							if (!embedInfo.definition) continue

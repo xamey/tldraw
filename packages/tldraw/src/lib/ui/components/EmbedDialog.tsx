@@ -32,7 +32,7 @@ export const EmbedDialog = track(function EmbedDialog({ onClose }: TLUiDialogPro
 
 	// The URL that the user has typed into (in stage 2)
 	const [url, setUrl] = useState<string>('')
-
+	const [externalId, setExternalId] = useState<string | undefined>(undefined)
 	// The embed info for the user's selected embed (based on the URL they've entered in stage 2)
 	const [embedInfoForUrl, setEmbedInfoForUrl] = useState<null | TLEmbedResult>(null)
 
@@ -42,6 +42,25 @@ export const EmbedDialog = track(function EmbedDialog({ onClose }: TLUiDialogPro
 
 	const definitions = useGetEmbedDefinitions()
 	const getEmbedDefinition = useGetEmbedDefinition()
+
+	// Recompute embed info and error state when either url or external id changes
+	const updateEmbedInfoAndError = (nextUrl: string, nextExternalId: string | undefined) => {
+		// Set the embed info to either the embed info for the URL (if
+		// that embed info can be found and of a type that matches the
+		// user's selected definition type)
+		const embedInfo = getEmbedDefinition(nextUrl, nextExternalId)
+		setEmbedInfoForUrl(
+			embedInfo && embedInfo.definition.type === embedDefinition?.type ? embedInfo : null
+		)
+
+		// We want to hide the error when the user enters text,
+		// and then show an error after a short delay if the user
+		// has not yet entered a valid URL.
+		setShowError(false)
+		clearTimeout(rShowErrorTimeout.current)
+
+		rShowErrorTimeout.current = editor.timers.setTimeout(() => setShowError(!embedInfo), 320)
+	}
 
 	return (
 		<>
@@ -64,25 +83,17 @@ export const EmbedDialog = track(function EmbedDialog({ onClose }: TLUiDialogPro
 							onValueChange={(value) => {
 								// Set the url that the user has typed into the input
 								setUrl(value)
-
-								// Set the embed info to either the embed info for the URL (if
-								// that embed info can be found and of a type that matches the
-								// user's selected definition type)
-								const embedInfo = getEmbedDefinition(value)
-								setEmbedInfoForUrl(
-									embedInfo && embedInfo.definition.type === embedDefinition.type ? embedInfo : null
-								)
-
-								// We want to hide the error when the user enters text,
-								// and then show an error after a short delay if the user
-								// has not yet entered a valid URL.
-								setShowError(false)
-								clearTimeout(rShowErrorTimeout.current)
-
-								rShowErrorTimeout.current = editor.timers.setTimeout(
-									() => setShowError(!embedInfo),
-									320
-								)
+								updateEmbedInfoAndError(value, externalId)
+							}}
+						/>
+						<TldrawUiInput
+							className="tlui-embed-dialog__input"
+							label="embed-dialog.external-id"
+							placeholder="abc-def-ghi"
+							onValueChange={(value) => {
+								// Set the external id that the user has typed into the input
+								setExternalId(value)
+								updateEmbedInfoAndError(url, value)
 							}}
 						/>
 						{url === '' ? (
@@ -132,6 +143,7 @@ export const EmbedDialog = track(function EmbedDialog({ onClose }: TLUiDialogPro
 								editor.putExternalContent({
 									type: 'embed',
 									url,
+									externalId,
 									point: editor.getViewportPageBounds().center,
 									embed: embedInfoForUrl.definition,
 								})

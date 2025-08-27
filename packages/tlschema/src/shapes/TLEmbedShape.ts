@@ -250,6 +250,7 @@ export interface TLEmbedShapeProps {
 	w: number
 	h: number
 	url: string
+	externalId?: string
 }
 
 /** @public */
@@ -260,6 +261,7 @@ export const embedShapeProps: RecordProps<TLEmbedShape> = {
 	w: T.nonZeroNumber,
 	h: T.nonZeroNumber,
 	url: T.string,
+	externalId: T.string.optional(),
 }
 
 const Versions = createShapePropsMigrationIds('embed', {
@@ -267,6 +269,7 @@ const Versions = createShapePropsMigrationIds('embed', {
 	RemoveDoesResize: 2,
 	RemoveTmpOldUrl: 3,
 	RemovePermissionOverrides: 4,
+	AddExternalId: 5,
 })
 
 export { Versions as embedShapeVersions }
@@ -321,6 +324,12 @@ export const embedShapeMigrations = createShapePropsMigrationSequence({
 				delete props.overridePermissions
 			},
 			down: 'retired',
+		},
+		{
+			id: Versions.AddExternalId,
+			up: (props) => {
+				props.externalId = undefined
+			},
 		},
 	],
 })

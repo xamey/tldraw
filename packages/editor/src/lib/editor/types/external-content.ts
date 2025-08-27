@@ -79,6 +79,7 @@ export interface TLSvgTextExternalContent extends TLBaseExternalContent {
 export interface TLEmbedExternalContent<EmbedDefinition> extends TLBaseExternalContent {
 	type: 'embed'
 	url: string
+	externalId?: string
 	embed: EmbedDefinition
 }
 

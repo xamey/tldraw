@@ -341,7 +341,7 @@ export async function defaultHandleExternalSvgTextContent(
 /** @public */
 export function defaultHandleExternalEmbedContent<T>(
 	editor: Editor,
-	{ point, url, embed }: { point?: VecLike; url: string; embed: T }
+	{ point, url, externalId, embed }: { point?: VecLike; url: string; externalId?: string; embed: T }
 ) {
 	const position =
 		point ??
@@ -366,6 +366,7 @@ export function defaultHandleExternalEmbedContent<T>(
 			w: width,
 			h: height,
 			url,
+			externalId,
 		},
 	}
 
@@ -550,17 +551,18 @@ export async function defaultHandleExternalTextContent(
 /** @public */
 export async function defaultHandleExternalUrlContent(
 	editor: Editor,
-	{ point, url }: { point?: VecLike; url: string },
+	{ point, url, externalId }: { point?: VecLike; url: string; externalId?: string },
 	{ toasts, msg }: TLDefaultExternalContentHandlerOpts
 ) {
 	// try to paste as an embed first
 	const embedUtil = editor.getShapeUtil('embed') as EmbedShapeUtil | undefined
-	const embedInfo = embedUtil?.getEmbedDefinition(url)
+	const embedInfo = embedUtil?.getEmbedDefinition(url, externalId)
 
 	if (embedInfo) {
 		return editor.putExternalContent({
 			type: 'embed',
 			url: embedInfo.url,
+			externalId,
 			point,
 			embed: embedInfo.definition,
 		})

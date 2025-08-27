@@ -69,16 +69,17 @@ export const DEFAULT_EMBED_DEFINITIONS = [
 		type: 'datadog',
 		title: 'Datadog',
 		hostnames: ['p.datadoghq.eu', 'p.datadoghq.com'],
-
 		width: 720,
 		height: 500,
 		doesResize: true,
 		instructionLink:
 			'https://docs.datadoghq.com/dashboards/sharing/shared_dashboards#embedded-shared-dashboards',
-		toEmbedUrl: (url) => {
+		toEmbedUrl: (url, externalId) => {
+			if (!url || !externalId) return
 			return url
 		},
-		fromEmbedUrl: (url) => {
+		fromEmbedUrl: (url, externalId) => {
+			if (!url || !externalId) return
 			return url
 		},
 		referrerPolicy: 'origin',
@@ -710,6 +711,7 @@ export type TLEmbedShapePermissions = { [K in keyof typeof embedShapePermissionD
 export interface EmbedDefinition {
 	readonly type: string
 	readonly title: string
+	readonly externalId?: string
 	readonly hostnames: readonly string[]
 	readonly minWidth?: number
 	readonly minHeight?: number
@@ -723,9 +725,9 @@ export interface EmbedDefinition {
 	// TODO: FIXME this is ugly be required because some embeds have their own border radius for example spotify embeds
 	readonly overrideOutlineRadius?: number
 	// eslint-disable-next-line @typescript-eslint/method-signature-style
-	readonly toEmbedUrl: (url: string) => string | undefined
+	readonly toEmbedUrl: (url: string, externalId?: string) => string | undefined
 	// eslint-disable-next-line @typescript-eslint/method-signature-style
-	readonly fromEmbedUrl: (url: string) => string | undefined
+	readonly fromEmbedUrl: (url: string, externalId?: string) => string | undefined
 	readonly referrerPolicy?: HTMLAttributeReferrerPolicy
 }
 

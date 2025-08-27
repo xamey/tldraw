@@ -381,6 +381,7 @@ export const DEFAULT_TRANSLATION = {
 	'embed-dialog.back': 'Back',
 	'embed-dialog.create': 'Create',
 	'embed-dialog.cancel': 'Cancel',
+	'embed-dialog.external-id': 'External ID',
 	'embed-dialog.url': 'URL',
 	'embed-dialog.instruction': 'Paste in the site’s URL to create the embed.',
 	'embed-dialog.invalid-url': 'We could not create an embed from that URL.',

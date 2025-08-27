@@ -48,8 +48,8 @@ export class EmbedShapeUtil extends BaseBoxShapeUtil<TLEmbedShape> {
 		return EmbedShapeUtil.embedDefinitions
 	}
 
-	getEmbedDefinition(url: string): TLEmbedResult {
-		return getEmbedInfo(EmbedShapeUtil.embedDefinitions, url)
+	getEmbedDefinition(url: string, externalId?: string): TLEmbedResult {
+		return getEmbedInfo(EmbedShapeUtil.embedDefinitions, url, externalId)
 	}
 
 	override getText(shape: TLEmbedShape) {
@@ -68,7 +68,8 @@ export class EmbedShapeUtil extends BaseBoxShapeUtil<TLEmbedShape> {
 		return true
 	}
 	override canResize(shape: TLEmbedShape) {
-		return !!this.getEmbedDefinition(shape.props.url)?.definition?.doesResize
+		return !!this.getEmbedDefinition(shape.props.url, shape.props.externalId)?.definition
+			?.doesResize
 	}
 	override canEditInReadonly() {
 		return true
@@ -110,10 +111,10 @@ export class EmbedShapeUtil extends BaseBoxShapeUtil<TLEmbedShape> {
 
 	override component(shape: TLEmbedShape) {
 		const svgExport = useSvgExportContext()
-		const { w, h, url } = shape.props
+		const { w, h, url, externalId } = shape.props
 		const isEditing = useIsEditing(shape.id)
 
-		const embedInfo = this.getEmbedDefinition(url)
+		const embedInfo = this.getEmbedDefinition(url, externalId)
 
 		const isHoveringWhileEditingSameShape = useValue(
 			'is hovering',
