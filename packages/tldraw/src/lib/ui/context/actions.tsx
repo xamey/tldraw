@@ -26,6 +26,7 @@ import {
 import * as React from 'react'
 import { fitFrameToContent, removeFrame } from '../../utils/frames/frames'
 import { generateShapeAnnouncementMessage } from '../components/A11y'
+import { CurlDialog } from '../components/CurlDialog'
 import { EditLinkDialog } from '../components/EditLinkDialog'
 import { EmbedDialog } from '../components/EmbedDialog'
 import { DefaultKeyboardShortcutsDialog } from '../components/KeyboardShortcutsDialog/DefaultKeyboardShortcutsDialog'
@@ -170,6 +171,14 @@ export function ActionsProvider({ overrides, children }: ActionsProviderProps) {
 				onSelect(source) {
 					trackEvent('insert-embed', { source })
 					helpers.addDialog({ component: EmbedDialog })
+				},
+			},
+			{
+				id: 'insert-curl',
+				label: 'action.insert-curl' as any,
+				onSelect(source) {
+					trackEvent('insert-embed', { source })
+					helpers.addDialog({ component: CurlDialog })
 				},
 			},
 			{

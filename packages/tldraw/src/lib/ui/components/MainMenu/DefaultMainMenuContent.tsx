@@ -141,6 +141,7 @@ export function ExtrasGroup() {
 	return (
 		<>
 			<TldrawUiMenuActionItem actionId="insert-embed" />
+			<TldrawUiMenuActionItem actionId="insert-curl" />
 			<TldrawUiMenuActionItem actionId="insert-media" />
 		</>
 	)

@@ -3,6 +3,7 @@ import classNames from 'classnames'
 import React, { ReactNode, useMemo, useRef, useState } from 'react'
 import { TLUiAssetUrlOverrides } from './assetUrls'
 import { SkipToMainContent } from './components/A11y'
+import { CurlPoller } from './components/CurlPoller'
 import { FollowingIndicator } from './components/FollowingIndicator'
 import { TldrawUiButton } from './components/primitives/Button/TldrawUiButton'
 import { TldrawUiButtonIcon } from './components/primitives/Button/TldrawUiButtonIcon'
@@ -229,6 +230,7 @@ const TldrawUiContent = React.memo(function TldrawUI() {
 			{Toasts && <Toasts />}
 			{Dialogs && <Dialogs />}
 			<FollowingIndicator />
+			<CurlPoller />
 			{CursorChatBubble && <CursorChatBubble />}
 		</div>
 	)
